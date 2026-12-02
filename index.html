@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Ekhjulet - trygg, personlig och miljomedveten fastighetsservice i Varberg med omnejd.">
+<title>Ekhjulet - fastighetsservice i Varberg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* reset */
+  * { box-sizing: border-box; }
+  html { color-scheme: light; }
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+
+  /* Layout: sticky slim header; stacked full-width bands on a warm sand ground,
+     each band's content in a centered max-880px column; forest-green accents, oak/wheel motif. */
+  :root {
+    --bg: #f6f3ea;          /* warm sand */
+    --surface: #fffdf7;     /* card */
+    --surface-2: #ede7d7;   /* muted panel */
+    --fg: #23281f;          /* deep bark */
+    --muted: #5c6450;       /* sage-grey text */
+    --line: #d9d2bf;        /* hairline */
+    --green: #2f6b3d;       /* forest */
+    --green-deep: #234f2e;
+    --green-soft: #e4efe2;  /* pale leaf fill */
+    --amber: #b5792a;       /* oak/acorn accent */
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(35,40,31,.06), 0 8px 24px rgba(35,40,31,.06);
+    --maxw: 880px;
+    --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161a13;
+      --surface: #1f251b;
+      --surface-2: #272e22;
+      --fg: #eef0e6;
+      --muted: #a8b29a;
+      --line: #343c2c;
+      --green: #7fc08a;
+      --green-deep: #a7d7ad;
+      --green-soft: #22301f;
+      --amber: #e0a85a;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #161a13;
+    --surface: #1f251b;
+    --surface-2: #272e22;
+    --fg: #eef0e6;
+    --muted: #a8b29a;
+    --line: #343c2c;
+    --green: #7fc08a;
+    --green-deep: #a7d7ad;
+    --green-soft: #22301f;
+    --amber: #e0a85a;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.12; text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+
+  .wrap { max-width: var(--maxw); margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .band { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .band + .band { border-top: 1px solid var(--line); }
+
+  /* header */
+  header.site {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 21; background: var(--bg); }
+  .site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding-block: .7rem; }
+  .brand { display: flex; align-items: center; gap: .6rem; font-family: var(--font-display);
+    font-weight: 600; font-size: 1.15rem; letter-spacing: -.01em; }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  nav.links { display: flex; gap: 1.3rem; font-size: .92rem; }
+  nav.links a { color: var(--muted); text-decoration: none; }
+  nav.links a:hover { color: var(--green); }
+  @media (max-width: 620px) { nav.links { display: none; } }
+
+  /* hero */
+  .hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + clamp(3rem, 7vw, 5rem));
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+    background:
+      radial-gradient(120% 90% at 85% -10%, var(--green-soft) 0%, transparent 55%),
+      var(--bg); }
+  .tagrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .82rem;
+    letter-spacing: .04em; text-transform: uppercase; color: var(--green);
+    background: var(--green-soft); border: 1px solid color-mix(in srgb, var(--green) 25%, transparent);
+    padding: .35rem .75rem; border-radius: 999px; font-weight: 600; }
+  .hero h1 { font-size: clamp(2.3rem, 6.5vw, 3.9rem); letter-spacing: -.02em; margin-top: 1.4rem; }
+  .hero .lead { font-size: clamp(1.1rem, 2.4vw, 1.35rem); color: var(--muted); max-width: 34ch;
+    margin-top: 1.1rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.9rem; }
+  .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.3rem; border-radius: 999px;
+    font-weight: 600; font-size: .98rem; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+  .btn.primary { background: var(--green); color: #fff; }
+  .btn.primary:hover { background: var(--green-deep); }
+  :root[data-theme="dark"] .btn.primary, :root:not([data-theme="light"]) .btn.primary { color: #10180e; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .btn.primary { color: #fff; } }
+  .btn.ghost { border-color: var(--line); color: var(--fg); background: var(--surface); }
+  .btn.ghost:hover { border-color: var(--green); color: var(--green); }
+  .region-line { margin-top: 1.6rem; font-size: .9rem; color: var(--muted); }
+  .region-line strong { color: var(--fg); font-weight: 600; }
+
+  /* draft note */
+  .draft { margin-top: 1.4rem; display: flex; gap: .6rem; align-items: flex-start;
+    font-size: .84rem; color: var(--muted); background: var(--surface-2);
+    border: 1px dashed var(--line); border-radius: 12px; padding: .7rem .9rem; max-width: 52ch; }
+  .draft svg { width: 18px; height: 18px; flex: none; margin-top: .1rem; color: var(--amber); }
+
+  .eyebrow { font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; color: var(--amber);
+    font-weight: 700; }
+  .band h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -.015em; margin-top: .5rem; }
+  .band .intro { color: var(--muted); max-width: 56ch; margin-top: .8rem; font-size: 1.05rem; }
+
+  /* value grid */
+  .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2rem; }
+  @media (max-width: 560px) { .values { grid-template-columns: 1fr; } }
+  .value { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.3rem; box-shadow: var(--shadow); }
+  .value .ic { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px;
+    background: var(--green-soft); color: var(--green); margin-bottom: .8rem; }
+  .value .ic svg { width: 21px; height: 21px; }
+  .value h3 { font-size: 1.1rem; }
+  .value p { color: var(--muted); font-size: .95rem; margin-top: .4rem; }
+
+  /* services */
+  .svc { display: grid; gap: 1rem; margin-top: 2rem; }
+  .svc-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.5rem; box-shadow: var(--shadow); display: grid; grid-template-columns: 54px 1fr; gap: 1.2rem;
+    align-items: start; }
+  @media (max-width: 480px) { .svc-card { grid-template-columns: 1fr; } }
+  .svc-card .badge { width: 54px; height: 54px; border-radius: 14px; background: var(--green-soft);
+    color: var(--green); display: grid; place-items: center; }
+  .svc-card .badge svg { width: 30px; height: 30px; }
+  .svc-card h3 { font-size: 1.3rem; }
+  .svc-card p { color: var(--muted); margin-top: .5rem; }
+  .svc-card ul { margin: .9rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .svc-card li { font-size: .85rem; background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 999px; padding: .3rem .7rem; color: var(--fg); }
+
+  /* pricing */
+  .price-group { margin-top: 2.2rem; }
+  .price-group > h3 { font-size: 1.25rem; display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+  .price-group > h3 .note { font-size: .82rem; font-weight: 500; color: var(--muted);
+    font-family: var(--font-body); letter-spacing: 0; text-transform: none; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+  @media (max-width: 680px) { .tiers { grid-template-columns: 1fr; } }
+  .tier { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.3rem; display: flex; flex-direction: column; box-shadow: var(--shadow); position: relative; }
+  .tier.featured { border-color: var(--green); box-shadow: 0 0 0 1px var(--green), var(--shadow); }
+  .tier .flag { position: absolute; top: -.7rem; right: 1rem; background: var(--green); color: #fff;
+    font-size: .72rem; font-weight: 700; letter-spacing: .03em; padding: .2rem .6rem; border-radius: 999px; }
+  :root[data-theme="dark"] .tier .flag, :root:not([data-theme="light"]) .tier .flag { color: #10180e; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .tier .flag { color: #fff; } }
+  .tier h4 { font-family: var(--font-display); font-size: 1.1rem; margin: 0; }
+  .tier .price { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; margin-top: .6rem;
+    letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .tier .price .per { font-size: .9rem; font-weight: 500; color: var(--muted); font-family: var(--font-body); }
+  .tier .rut { font-size: .82rem; color: var(--green); margin-top: .25rem; font-weight: 600; }
+  .tier ul { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+  .tier li { font-size: .9rem; color: var(--muted); display: flex; gap: .5rem; align-items: flex-start; }
+  .tier li svg { width: 16px; height: 16px; color: var(--green); flex: none; margin-top: .25rem; }
+
+  .price-simple { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
+  @media (max-width: 560px) { .price-simple { grid-template-columns: 1fr; } }
+  .price-line { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.1rem 1.2rem; box-shadow: var(--shadow); }
+  .price-line .label { font-weight: 600; }
+  .price-line .val { font-family: var(--font-display); font-size: 1.25rem; margin-top: .3rem;
+    font-variant-numeric: tabular-nums; }
+  .price-line .val small { font-size: .85rem; color: var(--muted); font-family: var(--font-body); font-weight: 500; }
+  .price-line p { font-size: .88rem; color: var(--muted); margin-top: .35rem; }
+
+  .rut-foot { margin-top: 1.6rem; font-size: .88rem; color: var(--muted);
+    background: var(--green-soft); border: 1px solid color-mix(in srgb, var(--green) 20%, transparent);
+    border-radius: 12px; padding: .9rem 1.1rem; }
+  .rut-foot strong { color: var(--fg); }
+
+  /* steps */
+  .steps { counter-reset: step; display: grid; gap: 1rem; margin-top: 2rem; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 1rem; align-items: start;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 1.2rem 1.3rem; box-shadow: var(--shadow); }
+  .step .num { counter-increment: step; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--green); color: #fff; display: grid; place-items: center; font-family: var(--font-display);
+    font-weight: 600; font-size: 1.2rem; }
+  :root[data-theme="dark"] .step .num, :root:not([data-theme="light"]) .step .num { color: #10180e; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .step .num { color: #fff; } }
+  .step .num::before { content: counter(step); }
+  .step h3 { font-size: 1.1rem; }
+  .step p { color: var(--muted); margin-top: .35rem; font-size: .95rem; }
+
+  /* areas */
+  .areas { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.8rem; }
+  .areas span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: .5rem 1rem; font-size: .95rem; box-shadow: var(--shadow); }
+  .areas span.more { background: transparent; border-style: dashed; color: var(--muted); }
+
+  /* contact */
+  .contact-band { background: var(--green-deep); color: #f3f6ef; }
+  :root:not([data-theme="light"]) .contact-band, :root[data-theme="dark"] .contact-band { background: var(--surface-2); color: var(--fg); }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .contact-band { background: var(--green-deep); color: #f3f6ef; } }
+  .contact-band h2 { color: inherit; }
+  .contact-band .intro { color: color-mix(in srgb, currentColor 78%, transparent); }
+  .contact-card { background: color-mix(in srgb, #ffffff 10%, transparent); border: 1px solid color-mix(in srgb, #ffffff 22%, transparent);
+    border-radius: var(--radius); padding: 1.5rem; margin-top: 1.8rem; display: grid; gap: 1.1rem; }
+  :root:not([data-theme="light"]) .contact-card, :root[data-theme="dark"] .contact-card { background: var(--surface); border-color: var(--line); }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .contact-card { background: color-mix(in srgb, #ffffff 10%, transparent); border-color: color-mix(in srgb, #ffffff 22%, transparent); } }
+  .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+  @media (max-width: 560px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-grid .k { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em;
+    opacity: .7; }
+  .contact-grid .v { font-family: var(--font-display); font-size: 1.1rem; margin-top: .3rem; word-break: break-word; }
+  .ph { opacity: .6; font-style: italic; }
+
+  /* footer */
+  footer.site { padding-block: 2.2rem; border-top: 1px solid var(--line); }
+  footer.site .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;
+    align-items: center; font-size: .85rem; color: var(--muted); }
+  footer .brand { font-size: 1rem; color: var(--fg); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn, nav.links a { transition: all .18s ease; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="20" stroke="var(--green)" stroke-width="2.5"/>
+        <circle cx="24" cy="24" r="4" fill="var(--amber)"/>
+        <path d="M24 8 Q29 18 24 24 Q19 18 24 8Z" fill="var(--green)"/>
+        <path d="M40 24 Q30 29 24 24 Q30 19 40 24Z" fill="var(--green)" opacity=".75"/>
+        <path d="M24 40 Q19 30 24 24 Q29 30 24 40Z" fill="var(--green)" opacity=".55"/>
+        <path d="M8 24 Q18 19 24 24 Q18 29 8 24Z" fill="var(--green)" opacity=".4"/>
+      </svg>
+      Ekhjulet
+    </div>
+    <nav class="links">
+      <a href="#tjanster">Tjänster</a>
+      <a href="#priser">Priser</a>
+      <a href="#sa-funkar">Så funkar det</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tagrow">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 C8 7 8 11 12 14 C16 11 16 7 12 2Z"/><path d="M12 14 v8"/></svg>
+      Fastighetsservice i Varberg med omnejd
+    </span>
+    <h1>Trygg, personlig och miljömedveten service för ditt hus.</h1>
+    <p class="lead">Vi sköter om fritidshuset, trädgården och fastigheten året runt — och du får veta precis vad vi gjort, varje gång.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#priser">Se våra priser</a>
+      <a class="btn ghost" href="#kontakt">Kontakta oss</a>
+    </div>
+    <p class="region-line">Vi finns i <strong>Varberg</strong> och kör i hela kommunen — från Apelviken och Getterön till Tvååker, Kärradal och Bua.</p>
+    <div class="draft">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+      <span>Utkast till hemsida. Kontaktuppgifter, org.nr och bilder är platshållare som ni fyller i. Priserna är våra förslag att utgå från.</span>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <span class="eyebrow">Varför Ekhjulet</span>
+    <h2>En kontakt som kan huset, trädgården och miljön.</h2>
+    <p class="intro">Istället för att ringa runt till olika firmor har du en och samma trygga partner som ser helheten och håller ihop allt över året.</p>
+    <div class="values">
+      <div class="value">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/><path d="M9 19v-5h6v5"/></svg></div>
+        <h3>Vi kan fritidshus</h3>
+        <p>Tillsyn, säsongsöppning och stängning, och snabb hjälp när något händer — även när du är hundra mil bort.</p>
+      </div>
+      <div class="value">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a9 9 0 0 1 0 18"/><path d="M12 20a9 9 0 0 1 0-18"/><path d="M12 11v9"/><path d="M12 11c0-3 2-5 5-5"/></svg></div>
+        <h3>En fast kontaktperson</h3>
+        <p>Samma person som känner ditt hus och dina önskemål. Du slipper förklara om från början varje gång.</p>
+      </div>
+      <div class="value">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Miljön på riktigt</h3>
+        <p>Rätt sortering, skonsam skötsel och koll på reglerna nära vatten och natur. Vi hjälper dig göra rätt.</p>
+      </div>
+      <div class="value">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div>
+        <h3>Du får återkoppling</h3>
+        <p>Efter varje besök får du en kort rapport med vad vi gjort och foton. Full insyn, ingen gissning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tjanster">
+  <div class="wrap">
+    <span class="eyebrow">Våra tjänster</span>
+    <h2>Tre områden — ett kretslopp runt din fastighet.</h2>
+    <p class="intro">Välj det du behöver, eller låt oss ta hand om allt. Allt kan tecknas löpande som abonnemang eller bokas per gång.</p>
+    <div class="svc">
+      <div class="svc-card">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/><path d="M10 19v-4h4v4"/></svg></div>
+        <div>
+          <h3>Fritidshus & tillsyn</h3>
+          <p>Vi håller ett öga på huset när du inte är där, öppnar och stänger för säsongen och åtgärdar det som behövs. Trygghet dygnet runt, året om.</p>
+          <ul>
+            <li>Regelbunden tillsyn</li>
+            <li>Öppning & stängning</li>
+            <li>Nyckelservice</li>
+            <li>Åtgärd vid larm</li>
+            <li>Snöröjning</li>
+          </ul>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8 7 8 12 12 15c4-3 4-8 0-13Z"/><path d="M12 15v7"/><path d="M12 18c-3 0-5-2-5-5"/><path d="M12 20c3 0 5-2 5-5"/></svg></div>
+        <div>
+          <h3>Trädgård & fastighet</h3>
+          <p>Gräs, häckar, rabatter och de små reparationerna som annars aldrig blir av. Vi håller tomten och fastigheten i skick säsong efter säsong.</p>
+          <ul>
+            <li>Gräsklippning</li>
+            <li>Häck & beskärning</li>
+            <li>Ogräs & rabatter</li>
+            <li>Vår- & höststäd</li>
+            <li>Mindre reparationer</li>
+          </ul>
+        </div>
+      </div>
+      <div class="svc-card">
+        <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v9l6 3"/><path d="M16 3h5v5"/></svg></div>
+        <div>
+          <h3>Miljöservice & rådgivning</h3>
+          <p>Rätt avfallshantering, skonsam skötsel och hjälp att följa reglerna nära vatten och naturskyddade områden. Enkelt för dig, bra för Varbergs natur.</p>
+          <ul>
+            <li>Avfallsgenomgång</li>
+            <li>Källsortering</li>
+            <li>Miljövänlig skötsel</li>
+            <li>Regelkoll strand & natur</li>
+            <li>Rapporteringsstöd</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="priser">
+  <div class="wrap">
+    <span class="eyebrow">Priser</span>
+    <h2>Tydliga priser — abonnemang eller per gång.</h2>
+    <p class="intro">Alla priser är inklusive moms. För privatpersoner är trädgårds- och tillsynsarbete ofta RUT-berättigat, vilket halverar arbetskostnaden.</p>
+
+    <div class="price-group">
+      <h3>Tryggt fritidshus <span class="note">tillsynsabonnemang · per månad</span></h3>
+      <div class="tiers">
+        <div class="tier">
+          <h4>Trygg Bas</h4>
+          <div class="price">495 kr<span class="per">/mån</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Tillsyn 1 gång/mån</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Kort rapport med foto</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Larm vid synliga fel</li>
+          </ul>
+        </div>
+        <div class="tier featured">
+          <span class="flag">Populärast</span>
+          <h4>Trygg Plus</h4>
+          <div class="price">895 kr<span class="per">/mån</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Tillsyn varannan vecka</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Öppning & stängning ingår</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Prioriterad utryckning</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <h4>Trygg Komplett</h4>
+          <div class="price">från 1 995 kr<span class="per">/mån</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Tillsyn varje vecka</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Enklare skötsel ingår</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Fri kontakt & samordning</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-group">
+      <h3>Trädgårdsabonnemang <span class="note">under säsong (apr–sep) · pris efter RUT</span></h3>
+      <div class="tiers">
+        <div class="tier">
+          <h4>Lilla</h4>
+          <div class="price">1 300 kr<span class="per">/mån</span></div>
+          <div class="rut">2 600 kr före RUT</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Gräsklippning varannan vecka</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Mindre tomt</li>
+          </ul>
+        </div>
+        <div class="tier featured">
+          <span class="flag">Vanligast</span>
+          <h4>Mellan</h4>
+          <div class="price">1 950 kr<span class="per">/mån</span></div>
+          <div class="rut">3 900 kr före RUT</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Gräs varje vecka</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Häck & rabatter ingår</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <h4>Stora</h4>
+          <div class="price">2 600 kr<span class="per">/mån</span></div>
+          <div class="rut">5 200 kr före RUT</div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Full skötsel av stor tomt</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-11"/></svg>Beskärning & säsongsstäd</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="price-group">
+      <h3>Per gång & miljöservice</h3>
+      <div class="price-simple">
+        <div class="price-line">
+          <div class="label">Timpris, skötsel & reparation</div>
+          <div class="val">750 kr <small>/tim inkl. moms</small></div>
+          <p>Efter RUT ca 375 kr/tim för privatpersoner. Framkörning tillkommer utanför Varbergs tätort.</p>
+        </div>
+        <div class="price-line">
+          <div class="label">Inledande avfallsgenomgång</div>
+          <div class="val">2 500–4 500 kr</div>
+          <p>Engångskostnad. Vi går igenom sortering och rutiner på plats och sätter upp en enkel plan.</p>
+        </div>
+        <div class="price-line">
+          <div class="label">Löpande miljöservice</div>
+          <div class="val">från 495 kr <small>/mån</small></div>
+          <p>Återkommande hämtning, sortering och tillsyn av avfall enligt överenskommen plan.</p>
+        </div>
+        <div class="price-line">
+          <div class="label">Rådgivning & rapporteringsstöd</div>
+          <div class="val">750–950 kr <small>/tim</small></div>
+          <p>Hjälp med regler, ansökningar och rapporter nära vatten, strand och naturskyddade områden.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="rut-foot"><strong>Om RUT-avdraget:</strong> för trädgårds-, städ- och tillsynsarbete hemma hos privatpersoner drar vi av RUT direkt på fakturan — du betalar bara halva arbetskostnaden (upp till Skatteverkets årsgräns). Materialkostnader och ren rådgivning omfattas inte. Företag och bostadsrättsföreningar faktureras utan RUT, med moms.</p>
+  </div>
+</section>
+
+<section class="band" id="sa-funkar">
+  <div class="wrap">
+    <span class="eyebrow">Så funkar det</span>
+    <h2>Enkelt att komma igång — full insyn hela vägen.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num"></div>
+        <div><h3>Vi ses på plats</h3><p>Vi tittar på huset och tomten tillsammans, lyssnar på vad du behöver och föreslår ett upplägg som passar.</p></div>
+      </div>
+      <div class="step">
+        <div class="num"></div>
+        <div><h3>Du väljer upplägg</h3><p>Abonnemang eller per gång, med eller utan trädgård och miljöservice. Du binder dig aldrig längre än du vill.</p></div>
+      </div>
+      <div class="step">
+        <div class="num"></div>
+        <div><h3>Vi sköter jobbet</h3><p>Samma kontaktperson tar hand om besöken enligt plan — och rycker ut när något oväntat händer.</p></div>
+      </div>
+      <div class="step">
+        <div class="num"></div>
+        <div><h3>Du får digital återrapportering</h3><p>Efter varje besök får du en kort rapport med foton och vad som gjorts, direkt i mobilen. Du vet alltid läget med ditt hus.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <span class="eyebrow">Områden vi täcker</span>
+    <h2>Hela Varbergs kommun.</h2>
+    <p class="intro">Vi utgår från Varberg och kör till fritidshus och villor i hela kommunen. Bor du strax utanför? Hör av dig ändå.</p>
+    <div class="areas">
+      <span>Varberg</span>
+      <span>Apelviken</span>
+      <span>Getterön</span>
+      <span>Träslövsläge</span>
+      <span>Tvååker</span>
+      <span>Kärradal</span>
+      <span>Bua</span>
+      <span>Åsa</span>
+      <span class="more">+ omnejd</span>
+    </div>
+  </div>
+</section>
+
+<section class="band contact-band" id="kontakt">
+  <div class="wrap">
+    <span class="eyebrow">Kontakt</span>
+    <h2>Hör av dig för en kostnadsfri genomgång.</h2>
+    <p class="intro">Berätta lite om ditt hus och vad du behöver hjälp med, så återkommer vi med ett förslag.</p>
+    <div class="contact-card">
+      <div class="contact-grid">
+        <div>
+          <div class="k">Telefon</div>
+          <div class="v ph">0340 – XX XX XX</div>
+        </div>
+        <div>
+          <div class="k">E-post</div>
+          <div class="v ph">hej@ekhjulet.se</div>
+        </div>
+        <div>
+          <div class="k">Område</div>
+          <div class="v">Varberg med omnejd</div>
+        </div>
+      </div>
+      <p style="font-size:.85rem; opacity:.75;">Platshållare — fyll i era riktiga uppgifter innan sidan publiceras. Ett kontaktformulär kan läggas till när sidan byggs på riktigt.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <circle cx="24" cy="24" r="20" stroke="var(--green)" stroke-width="2.5"/>
+        <circle cx="24" cy="24" r="4" fill="var(--amber)"/>
+        <path d="M24 8 Q29 18 24 24 Q19 18 24 8Z" fill="var(--green)"/>
+        <path d="M40 24 Q30 29 24 24 Q30 19 40 24Z" fill="var(--green)" opacity=".75"/>
+        <path d="M24 40 Q19 30 24 24 Q29 30 24 40Z" fill="var(--green)" opacity=".55"/>
+        <path d="M8 24 Q18 19 24 24 Q18 29 8 24Z" fill="var(--green)" opacity=".4"/>
+      </svg>
+      Ekhjulet
+    </div>
+    <div>Ekhjulet AB (under bildande) · Org.nr XXXXXX–XXXX · Varberg</div>
+    <div>Utkast — innehåll och priser är förslag.</div>
+  </div>
+</footer>
+</body>
+</html>
